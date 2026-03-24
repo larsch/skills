@@ -63,24 +63,6 @@ Also state briefly:
 - what must be true to complete it
 - what happens next
 
-## Stage gates
-
-The loop is user-controlled at strategic boundaries.
-
-Require an explicit user go-ahead such as `go`, `proceed`, or `continue` before:
-- Brainstorm -> Plan
-- Plan -> Build
-- Accept -> Reconcile
-- any loop-back to an earlier stage
-
-The agent may move from Build -> Verify and from Verify -> Accept on its own initiative once the prior stage is complete.
-
-At each gated boundary:
-- present the stage result
-- say why the stage is complete or why a loop-back is needed
-- name the next stage
-- stop and wait for user go-ahead
-
 ## Stage criteria
 
 ### Brainstorm
@@ -95,11 +77,13 @@ Complete when:
 - the goal is clear enough to pursue
 - important constraints and success criteria are understood
 - there is a direction specific enough to plan
+- **the user has approved the direction** (present findings, name the next stage, stop and wait for explicit go-ahead)
 
 ### Plan
 
 Start when:
 - a direction has been chosen
+- **the user has approved the brainstorm result**
 - execution still needs scope, steps, assumptions, or validation planning
 
 Complete when:
@@ -107,10 +91,12 @@ Complete when:
 - scope boundaries are visible
 - verification approach is clear enough to build toward
 - for non-trivial work, `docs/plans/<date>-<work-item>-plan.md` exists and documents scope, approach, and success criteria
+- **the user has approved the plan** (present the full plan, name the next stage, stop and wait for explicit go-ahead)
 
 ### Build
 
 Start when:
+- **the user has approved the plan**
 - the next implementation steps are clear enough to execute
 
 Complete when:
@@ -135,18 +121,19 @@ Start when:
 - the result can be presented or summarized for user review
 
 Complete when:
-- required user acceptance has been obtained, or explicitly waived when appropriate
+- **the user has explicitly accepted the result** (present verification summary, stop and wait for explicit acceptance)
 - any requested changes are clearly routed back into the loop
 
 ### Reconcile
 
 Start when:
-- the result has been technically verified and accepted
+- **the user has accepted the result**
 
 Complete when:
 - relevant docs, plans, roadmap, status, and related artifacts have been checked
 - `docs/ARCHITECTURE.md`, relevant `docs/*-SPEC.md`, and `docs/plans/<date>-<work-item>-plan.md` have been updated when appropriate
 - stale artifacts have been updated
+- **the user has approved the reconcile result before any commit is prepared**
 - the final result is summarized and ready for handoff or commit preparation
 
 ## Loop-back rules
