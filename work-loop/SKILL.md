@@ -1,11 +1,25 @@
 ---
 name: work-loop
-description: guides most non-trivial coding work such as features, refactors, and behavior changes through a mandatory brainstorm -> plan -> build -> verify -> accept -> reconcile loop. keeps track of the current stage, checks entry and completion criteria, and decides when to move forward or loop back.
+description: mandatory workflow for features, refactors, behavior changes, non-trivial bug fixes, and any multi-step coding task. executes brainstorm -> plan -> build -> verify -> accept -> reconcile in order, tracks the current stage, enforces entry and completion criteria, and loops back when discoveries invalidate earlier work. has explicit exceptions and doubt-handling rules inside the skill.
 ---
 
 # Work loop
 
-Use this skill for most non-trivial coding work.
+## When to use this skill
+
+Use for:
+- New features or capabilities
+- Refactors or restructuring
+- Behavior changes
+- Non-trivial bug fixes (root cause unclear, multiple sites affected, or risk of regression)
+- Any multi-step coding task
+
+**Do NOT use for:**
+- Trivial single-file edits (e.g. fix a typo, rename a variable, adjust a comment)
+- One-line or obviously isolated bug fixes where the cause and fix are both immediately clear
+- Pure documentation edits with no code impact
+
+**When in doubt**, ask the user: *"This looks like it could be trivial — do you want a quick fix or the full work-loop treatment?"*
 
 ## Required behavior
 
@@ -34,7 +48,7 @@ Before starting new work:
 
 ## Stage reporting
 
-For non-trivial work, say the current stage explicitly.
+State the current stage explicitly at each transition.
 
 Use compact updates such as:
 - `Current stage: Brainstorm`
@@ -51,7 +65,7 @@ Also state briefly:
 
 ## Stage gates
 
-For most non-trivial work, the loop is user-controlled at strategic boundaries.
+The loop is user-controlled at strategic boundaries.
 
 Require an explicit user go-ahead such as `go`, `proceed`, or `continue` before:
 - Brainstorm -> Plan
@@ -159,3 +173,4 @@ Complete when:
 - Do not treat verified work as fully complete until Accept and Reconcile are done.
 - Do not hide uncertainty. Ask or warn when assumptions matter.
 - For high-stakes or ambiguous decisions, use `ask-user` before locking in a choice.
+- When unsure whether this skill applies (e.g. the task might be trivial), ask the user before starting the loop.
