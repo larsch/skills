@@ -1,5 +1,5 @@
 ---
-name: work-loop
+name: workflow
 description: mandatory workflow for features, refactors, behavior changes, non-trivial bug fixes, and any multi-step coding task. executes brainstorm -> plan -> build -> verify -> accept -> reconcile in order, tracks the current stage, enforces entry and completion criteria, and loops back when discoveries invalidate earlier work. has explicit exceptions and doubt-handling rules inside the skill.
 ---
 
