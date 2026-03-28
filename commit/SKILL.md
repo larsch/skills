@@ -29,6 +29,8 @@ Follow Conventional Commits v1.0.0:
 - Format: `<type>[optional scope]: <description>`
 - Common types: `feat`, `fix`, `refactor`, `perf`, `docs`, `test`, `build`, `ci`, `chore`
 - Use `!` or a `BREAKING CHANGE:` footer when applicable.
+- First line (description) must stay on a single line without line breaks.
+- Body should be wrapped at 72 characters.
 
 Message rules:
 
