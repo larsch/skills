@@ -43,6 +43,8 @@ State the stage explicitly: `Current stage: Build`.
 
 Move directly to `verify` once the changed behavior is ready for technical validation. This is the one normal forward transition the agent may make without stopping for user go-ahead.
 
+**After verify, stop.** Present results to the user and wait for explicit acceptance before committing or pushing anything. Do not treat a passing preflight as permission to commit.
+
 ## Guardrails
 
 - Do not silently expand scope.
@@ -50,3 +52,4 @@ Move directly to `verify` once the changed behavior is ready for technical valid
 - Do not confuse implementation-time sanity checks with final verification.
 - If the plan changes materially, return to `plan` or `brainstorm` before continuing.
 - Before editing an existing file, read the relevant section first. Do not assume you know its current content.
+- Never run `git commit` or `git push` without explicit user instruction, even after a clean preflight.

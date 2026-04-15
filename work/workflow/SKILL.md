@@ -1,6 +1,6 @@
 ---
 name: workflow
-description: mandatory workflow for features, refactors, behavior changes, non-trivial bug fixes, and any multi-step coding task. executes brainstorm -> plan -> build -> verify -> accept -> reconcile in order, tracks the current stage, enforces entry and completion criteria, and loops back when discoveries invalidate earlier work. has explicit exceptions and doubt-handling rules inside the skill.
+description: staged workflow for non-trivial changes — features, refactors, behavior changes, or non-trivial bug fixes where the cause or approach is not immediately clear. after brainstorming, classify the change as trivial or normal before planning so the right gate pattern is used. only use when the user clearly intends to make a change. do not use for investigation, exploration, discussion, or any request that does not involve changing code or project artifacts.
 ---
 
 # Work loop
@@ -12,14 +12,19 @@ Use for:
 - Refactors or restructuring
 - Behavior changes
 - Non-trivial bug fixes (root cause unclear, multiple sites affected, or risk of regression)
-- Any multi-step coding task
 
 **Do NOT use for:**
-- Trivial single-file edits (e.g. fix a typo, rename a variable, adjust a comment)
-- One-line or obviously isolated bug fixes where the cause and fix are both immediately clear
+- Trivial single-file edits — use `fastpath` instead
+- One-line or obviously isolated bug fixes where the cause and fix are both immediately clear — use `fastpath` instead
+- Investigation, exploration, code reading, or research with no immediate intent to change anything
+- Answering questions or discussing approaches
 - Pure documentation edits with no code impact
 
-**When in doubt**, ask the user: *"This looks like it could be trivial — do you want a quick fix or the full work-loop treatment?"*
+**Only activate when the user clearly intends to make a change** to code, configuration, documentation, or project structure. If the request is exploratory or analytical, just respond directly — do not enter this workflow.
+
+For trivial, clearly isolated changes, use `fastpath` instead of this work loop.
+
+**When in doubt**, ask the user: *"Do you want me to start a work loop for this, or just investigate?"*
 
 ## Required behavior
 
@@ -29,6 +34,7 @@ Use for:
 - Loop back when later discoveries invalidate earlier work.
 - Keep the depth of each stage proportional to the task.
 - Use project docs as durable artifacts when appropriate: `docs/ARCHITECTURE.md`, relevant `docs/*-SPEC.md`, and `docs/plans/<date>-<work-item>-plan.md`.
+- In `workflow`, stop at each required gate and wait for the user before starting the next gated stage.
 
 ## Preflight
 
@@ -40,11 +46,19 @@ Before starting new work:
 ## The loop
 
 1. Brainstorm
-2. Plan
-3. Build
-4. Verify
-5. Accept
-6. Reconcile
+2. Classify
+3. Plan
+4. Build
+5. Verify
+6. Accept
+7. Reconcile
+
+`workflow` uses multiple required user gates for normal work.
+User acceptance is required after Brainstorm, after Plan, after Verify, and after Reconcile.
+That means classification happens after Brainstorm and before Plan, Plan cannot start until Brainstorm is accepted, Build cannot start until Plan is accepted, Reconcile cannot start until the verified result is accepted, and any commit or push cannot start until Reconcile is accepted.
+Use `classify-change` between Brainstorm and Plan to decide whether the change should remain in the normal gated workflow or switch to `fastpath` as a trivial change.
+The model may classify obvious cases itself using the skill guidance and examples, but should ask the user when the classification is genuinely unclear.
+Do not treat Brainstorm, Plan, or Reconcile as implicit pass-through stages in this mode.
 
 ## Stage reporting
 
@@ -52,6 +66,7 @@ State the current stage explicitly at each transition.
 
 Use compact updates such as:
 - `Current stage: Brainstorm`
+- `Current stage: Classify`
 - `Current stage: Plan`
 - `Current stage: Build`
 - `Current stage: Verify`
@@ -79,10 +94,25 @@ Complete when:
 - there is a direction specific enough to plan
 - **the user has approved the direction** (present findings, name the next stage, stop and wait for explicit go-ahead)
 
+### Classify
+
+Start when:
+- Brainstorm is complete
+- **the user has approved the brainstorm result**
+- the direction is clear enough to size as trivial or normal
+
+Complete when:
+- the change is classified as `trivial` or `normal`
+- the main reasons are stated briefly
+- obvious cases have been classified directly by the model
+- doubtful cases have been checked with the user before proceeding
+- the next stage is clear: `fastpath` for `trivial`, `plan` for `normal`
+
 ### Plan
 
 Start when:
 - a direction has been chosen
+- the change has been classified as `normal`
 - **the user has approved the brainstorm result**
 - execution still needs scope, steps, assumptions, or validation planning
 
@@ -133,12 +163,14 @@ Complete when:
 - relevant docs, plans, roadmap, status, and related artifacts have been checked
 - `docs/ARCHITECTURE.md`, relevant `docs/*-SPEC.md`, and `docs/plans/<date>-<work-item>-plan.md` have been updated when appropriate
 - stale artifacts have been updated
-- **the user has approved the reconcile result before any commit is prepared**
+- **the user has approved the reconcile result before any commit or push is prepared**
 - the final result is summarized and ready for handoff or commit preparation
 
 ## Loop-back rules
 
+- Go from Classify to Brainstorm when the intended change is still too unclear to size reliably.
 - Go from Plan to Brainstorm when the chosen direction is still unstable.
+- Go from Build to Classify when implementation reveals the original sizing was wrong.
 - Go from Build to Plan when implementation reveals missing steps or bad assumptions.
 - Go from Build to Brainstorm when the underlying intent was misunderstood.
 - Go from Verify to Build when fixes are local.
@@ -159,5 +191,7 @@ Complete when:
 - Do not claim a stage is complete without meeting its criteria.
 - Do not treat verified work as fully complete until Accept and Reconcile are done.
 - Do not hide uncertainty. Ask or warn when assumptions matter.
+- Use `classify-change` after Brainstorm and before Plan.
+- Let the model classify obvious cases directly, but ask the user when the classification is genuinely unclear.
 - For high-stakes or ambiguous decisions, use `ask-user` before locking in a choice.
 - When unsure whether this skill applies (e.g. the task might be trivial), ask the user before starting the loop.

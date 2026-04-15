@@ -1,6 +1,6 @@
 ---
 name: plan
-description: turns a chosen direction into an actionable implementation plan with scope, ordered steps, affected areas, assumptions, risks, and verification approach. use when work is understood well enough to organize before building or when design decisions need to be folded into planning.
+description: turns a chosen direction into an actionable implementation plan with scope, ordered steps, affected areas, assumptions, risks, and verification approach. only use when the user has approved a direction and a change is about to be built. do not use for exploration or investigation with no change intent.
 ---
 
 # Plan
@@ -10,6 +10,7 @@ Use this skill to convert a chosen direction into executable work.
 ## Start when
 
 - the direction is chosen
+- the change has been classified as `normal`
 - the work now needs scope, steps, assumptions, or validation planning
 - design questions need to be settled in a practical way before implementation
 

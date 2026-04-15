@@ -1,6 +1,6 @@
 ---
 name: brainstorm
-description: clarifies requests before implementation by identifying intent, constraints, success criteria, unknowns, and plausible approaches. use when requirements are ambiguous or the direction is not yet specific enough to plan confidently.
+description: clarifies ambiguous change requests before implementation by identifying intent, constraints, success criteria, unknowns, and plausible approaches. only use when the user clearly intends to make a change but the direction is not yet specific enough to plan. do not use for investigation, exploration, or discussion with no change intent.
 ---
 
 # Brainstorm
@@ -93,7 +93,7 @@ Wait for explicit approval before proceeding.
 
 ## Next stage
 
-After approval, state that the next stage is `plan` and wait for explicit user go-ahead.
+After approval, state that the next stage is `classify-change` and wait for explicit user go-ahead.
 
 ## Guardrails
 
