@@ -9,7 +9,8 @@ Use this skill to create a git commit.
 
 ## Start when
 
-- the user explicitly asks to commit
+- the user explicitly asks to commit, or
+- explicit wrap-up authorization is active for the current task and commit is part of intended follow-through
 - implementation and verification are already complete enough to snapshot
 
 ## Preflight (must pass before committing)

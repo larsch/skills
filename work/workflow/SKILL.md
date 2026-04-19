@@ -1,6 +1,6 @@
 ---
 name: workflow
-description: staged workflow for non-trivial changes — features, refactors, behavior changes, or non-trivial bug fixes where the cause or approach is not immediately clear. after brainstorming, classify the change as trivial or normal before planning so the right gate pattern is used. only use when the user clearly intends to make a change. do not use for investigation, exploration, discussion, or any request that does not involve changing code or project artifacts.
+description: staged workflow for non-trivial changes — features, refactors, behavior changes, or non-trivial bug fixes where the cause or approach is not immediately clear. after brainstorming, classify the change as trivial or normal before planning so the right gate pattern is used. supports explicit wrap-up override: when the user says "wrap up", treat it as acceptance and authorization to finish reconcile, commit, and push without additional per-stage pauses unless a stop condition is hit.
 ---
 
 # Work loop
@@ -34,7 +34,7 @@ For trivial, clearly isolated changes, use `fastpath` instead of this work loop.
 - Loop back when later discoveries invalidate earlier work.
 - Keep the depth of each stage proportional to the task.
 - Use project docs as durable artifacts when appropriate: `docs/ARCHITECTURE.md`, relevant `docs/*-SPEC.md`, and `docs/plans/<date>-<work-item>-plan.md`.
-- In `workflow`, stop at each required gate and wait for the user before starting the next gated stage.
+- In `workflow`, stop at each required gate and wait for the user before starting the next gated stage, unless explicit `wrap up` authorization is active.
 
 ## Preflight
 
@@ -59,6 +59,21 @@ That means classification happens after Brainstorm and before Plan, Plan cannot 
 Use `classify-change` between Brainstorm and Plan to decide whether the change should remain in the normal gated workflow or switch to `fastpath` as a trivial change.
 The model may classify obvious cases itself using the skill guidance and examples, but should ask the user when the classification is genuinely unclear.
 Do not treat Brainstorm, Plan, or Reconcile as implicit pass-through stages in this mode.
+
+### Wrap-up override
+
+If the user explicitly says `wrap up`, treat it as:
+- acceptance of the verified result, and
+- authorization to complete remaining follow-through without additional per-stage permission prompts.
+
+With wrap-up active, continue through the remaining needed stages for this task: `accept` (recorded), `reconcile`, `commit`, and `push`.
+
+Still stop and ask the user when any stop condition appears:
+- verification/check failures
+- unknown or ambiguous push target/branch intent
+- protected branch or auth rejection
+- unresolved repository state (merge/rebase/cherry-pick/conflicts)
+- scope change or new risk requiring a decision
 
 ## Stage reporting
 
@@ -151,19 +166,19 @@ Start when:
 - the result can be presented or summarized for user review
 
 Complete when:
-- **the user has explicitly accepted the result** (present verification summary, stop and wait for explicit acceptance)
+- **the user has explicitly accepted the result**, or explicit `wrap up` authorization is active
 - any requested changes are clearly routed back into the loop
 
 ### Reconcile
 
 Start when:
-- **the user has accepted the result**
+- **the user has accepted the result**, or explicit `wrap up` authorization is active
 
 Complete when:
 - relevant docs, plans, roadmap, status, and related artifacts have been checked
 - `docs/ARCHITECTURE.md`, relevant `docs/*-SPEC.md`, and `docs/plans/<date>-<work-item>-plan.md` have been updated when appropriate
 - stale artifacts have been updated
-- **the user has approved the reconcile result before any commit or push is prepared**
+- **the user has approved the reconcile result before any commit or push is prepared, unless explicit `wrap up` authorization is active**
 - the final result is summarized and ready for handoff or commit preparation
 
 ## Loop-back rules
