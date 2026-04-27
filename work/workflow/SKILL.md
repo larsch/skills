@@ -9,7 +9,7 @@ description: staged workflow for non-trivial changes — features, refactors, be
 
 Use for:
 - New features or capabilities
-- Refactors or restructuring
+- Refactors or restructuring — also load the `refactor` skill, which adds goal-definition and structural verification obligations on top of this loop
 - Behavior changes
 - Non-trivial bug fixes (root cause unclear, multiple sites affected, or risk of regression)
 
